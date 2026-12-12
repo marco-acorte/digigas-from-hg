@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "cakephp-developer": {
+      "commit": "1e60668bc01f622b7b2b549a9ba875aa9e102dbb",
+      "computedHash": "5a1fdb765e605924b4d33faac3671884630946f15b2762167eccaf51b009aba5",
+      "skillPath": "skills/cakephp-developer/SKILL.md",
+      "source": "AtulPurohit/Antigravity-Awesome-Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
