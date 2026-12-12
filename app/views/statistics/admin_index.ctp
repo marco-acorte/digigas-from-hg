@@ -63,6 +63,7 @@
 
 	<h3>Totale mensile per produttore nel <?php echo $year; ?></h3>
 	<?php foreach($monthlyBySeller as $seller): ?>
+	<?php if(!empty($seller['months'])): ?>
 	<div class="item">
 		<h4><?php echo $seller['name'] ?></h4>
 		<?php
@@ -75,11 +76,12 @@
 		<?php 
 			endforeach;
 		else:
-			// echo $this->Html->div('item-name', '&nbsp;');
-			// echo $this->Html->div('item-value', __('Nessun acquisto', true));
+			echo $this->Html->div('item-name', '&nbsp;');
+			echo $this->Html->div('item-value', __('Nessun acquisto', true));
 		endif;
 		?>
 	</div>
+	<?php endif; ?>
 	<?php endforeach; ?>
 
 </div>
