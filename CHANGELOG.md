@@ -7,6 +7,7 @@ Le voci riassumono le principali funzionalità e correzioni presenti nella crono
 - Aggiunte statistiche amministrative per produttore con totale della spesa e numero di ordini per l'anno corrente e quello precedente.
 - Aggiunta la visualizzazione degli acquisti mensili per produttore e un calendario mensile con i relativi importi.
 - Riorganizzazione della visualizzazione del totale mensile per produttore e del calendario mensile, con miglioramenti di formattazione e leggibilità.
+- Aggiornato CakePHP dal 1.3.21 alla versione 2.x.
 
 ## Modifiche del 2020
 
