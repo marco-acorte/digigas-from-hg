@@ -1,6 +1,6 @@
 # digigas-from-hg
 
-This is a fork of the original `digigas-from-hg` repository, imported from Mercurial (HG) and now maintained on GitHub. 
+This is a fork of the original `digigas-from-hg` repository, imported from Mercurial (HG) and now maintained on GitHub.
 This repository is forked from <https://github.com/amerlini/digigas-from-hg> (not officially maintained) under the same license.
 
 So far, I am actively tryng to resume this useful app !!!!
