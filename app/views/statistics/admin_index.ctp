@@ -62,13 +62,16 @@
 	<?php endif; ?>
 
 	<h3>Totale mensile per produttore nel <?php echo $year; ?></h3>
+	<?php $monthlySellerCalendar = array(); ?>
 	<?php foreach($monthlyBySeller as $seller): ?>
 	<?php if(!empty($seller['months'])): ?>
 	<div class="item">
 		<h4><?php echo $seller['name'] ?></h4>
 		<?php
 		if(!empty($seller['months'])):
-			foreach($seller['months'] as $month => $value): ?>
+			foreach($seller['months'] as $month => $value): 
+			$monthlySellerCalendar[$month][$seller['name']] = $value;
+			?>
 
 			<div class="item-name"><?php echo __(monthToString($month), true); ?></div>
 			<div class="item-value"><?php echo $this->Number->currency($value, 'EUR'); ?> </div>
@@ -82,6 +85,18 @@
 		?>
 	</div>
 	<?php endif; ?>
+	<?php endforeach; ?>
+
+	<h3> Calendario mensile per produttore nel <?php echo $year; ?></h3>
+	<?php ksort($monthlySellerCalendar); ?>
+	<?php foreach(($monthlySellerCalendar) as $month => $sellers): ?>
+	<div class="item">
+		<h4><?php echo __(monthToString($month), true); ?></h4>
+		<?php foreach($sellers as $sellerName => $value): ?>
+			<div class="item-name"><?php echo $sellerName; ?></div>
+			<div class="item-value"><?php echo $this->Number->currency($value, 'EUR'); ?> </div>
+		<?php endforeach; ?>
+	</div>
 	<?php endforeach; ?>
 
 </div>
