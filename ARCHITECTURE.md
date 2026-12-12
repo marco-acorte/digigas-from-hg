@@ -8,10 +8,12 @@ catalogues, ordering windows (called hampers or *panieri*), orders, and related
 community content. Administration, reporting, and communications are part of
 the same application.
 
-The repository bundles CakePHP 1.3.21 and its vendor libraries. This is a
-legacy CakePHP MVC application, not a CakePHP 4 application: models combine
+The application now uses the bundled CakePHP 2.0.6 framework in
+[lib/Cake](lib/Cake). The old [CakePHP 1.3 tree](cake) remains in the
+repository for reference and is not the active runtime. This is a legacy MVC
+application, not a CakePHP 4 application: models combine
 database access and business logic, and controllers render PHP `.ctp` views.
-The framework version is defined in [cake/config/config.php](cake/config/config.php);
+The active framework version is defined in [lib/Cake/VERSION.txt](lib/Cake/VERSION.txt);
 the application version is recorded in [VERSION](VERSION).
 
 ## System context
@@ -33,7 +35,7 @@ Web server -> app/webroot/index.php -> CakePHP dispatcher and router
 
 The root [index.php](index.php) provides a fallback entry point when the web
 server is not configured to use `app/webroot` as its document root.
-[app/config/routes.php](app/config/routes.php) maps `/` to the pages home
+[app/Config/routes.php](app/Config/routes.php) maps `/` to the pages home
 action, `/digigas` to hampers, `/forum` to forums, and `/admin` to the
 administrative order index. CakePHP also resolves conventional controller and
 action routes. If the installation marker is absent, the configured root route
@@ -43,21 +45,23 @@ points to the installer instead.
 
 | Location | Responsibility |
 | --- | --- |
-| [app/controllers](app/controllers) | Public and `admin_` actions; orchestration, forms, redirects and output. |
-| [app/models](app/models) | CakePHP models, associations, validation, query callbacks and domain operations. |
-| [app/views](app/views) | Server-rendered templates, shared elements, helpers and layouts. |
+| [app/Controller](app/Controller) | Public and `admin_` actions; orchestration, forms, redirects and output. |
+| [app/Model](app/Model) | CakePHP models, associations, validation, query callbacks and domain operations. |
+| [app/View](app/View) | Server-rendered templates, shared elements, helpers and layouts. |
 | [app/webroot](app/webroot) | Web entry point, JavaScript, styles, images and file storage. |
-| [app/config](app/config) | Routes, bootstrap, application and database configuration, schema and SQL scripts. |
-| [app/locale](app/locale) | Translation resources; Italian strings are used throughout the application. |
-| [app/tests](app/tests) | Legacy CakePHP test cases and fixtures. |
-| [app/vendors](app/vendors) | Bundled PDF, spreadsheet and image libraries. |
-| [cake](cake) | Bundled CakePHP framework, console and framework tests. |
+| [app/Config](app/Config) | Routes, bootstrap, application and database configuration, schema and SQL scripts. |
+| [app/Locale](app/Locale) | Translation resources; Italian strings are used throughout the application. |
+| [app/Test](app/Test) | Migrated legacy test cases, fixtures and focused migration tests. |
+| [app/Vendor](app/Vendor) | Bundled PDF, spreadsheet and image libraries. |
+| [app/Console](app/Console) | CakePHP 2 application console and commands. |
+| [lib/Cake](lib/Cake) | Active bundled CakePHP 2.0.6 framework. |
+| [cake](cake) | Retained CakePHP 1.3 framework; not used by the entry points. |
 
 ## Request and rendering flow
 
 1. The dispatcher loads routes and selects a controller action. The `admin`
-   routing prefix is configured in [app/config/core.php](app/config/core.php).
-2. Most controllers inherit [AppController](app/app_controller.php). Its
+   routing prefix is configured in [app/Config/core.php](app/Config/core.php).
+2. Most controllers inherit [AppController](app/Controller/AppController.php). Its
    `beforeFilter` configures authentication, email and application settings.
    Individual controllers can further restrict their actions.
 3. Actions call CakePHP models, set view variables and render templates or
@@ -87,10 +91,10 @@ The principal relationships are declared in the models:
 - News, forums and comments provide community content; the shared
   `Commentable` behavior also attaches discussions to products and hampers.
 
-See [Hamper](app/models/hamper.php), [Product](app/models/product.php),
-[OrderedProduct](app/models/ordered_product.php), [User](app/models/user.php)
-and [MoneyBox](app/models/money_box.php). The base
-[SQL schema](app/config/sql/digigas.sql) is supplemented by dated
+See [Hamper](app/Model/Hamper.php), [Product](app/Model/Product.php),
+[OrderedProduct](app/Model/OrderedProduct.php), [User](app/Model/User.php)
+and [MoneyBox](app/Model/MoneyBox.php). The base
+[SQL schema](app/Config/sql/digigas.sql) is supplemented by dated
 `update_*.sql` scripts, which add or modify tables and columns. It is not by
 itself the complete current schema.
 
@@ -100,9 +104,9 @@ itself the complete current schema.
 
 1. Administrators maintain sellers, categories, products and hampers. A
    hamper defines an ordering period and a set of products.
-2. [HampersController](app/controllers/hampers_controller.php) lists active
+2. [HampersController](app/Controller/HampersController.php) lists active
    hampers and shows their products. Its actions require authentication.
-3. [OrderedProductsController](app/controllers/ordered_products_controller.php)
+3. [OrderedProductsController](app/Controller/OrderedProductsController.php)
    submits an order to `OrderedProduct::buildOrder`, which checks the hamper
    is active and that the product belongs to the submitted seller, assigns the
    user and calculates the value. `OrderedProduct::save` merges matching order
@@ -117,8 +121,10 @@ Pages, news, news categories, forums and comments provide the content and
 community areas. News can be published as RSS; configured external RSS sources
 are fetched using CakePHP's `HttpSocket`. Administrative statistics aggregate
 paid and collected order lines by seller or user and by month; see
-[Statistic](app/models/statistic.php). Order summaries, account notifications
-and newsletters use CakePHP's Email component.
+[Statistic](app/Model/Statistic.php). Order summaries, account notifications
+and newsletters use CakePHP's Email component, with templates in
+[app/View/Emails](app/View/Emails) and layouts in
+[app/View/Layouts/Emails](app/View/Layouts/Emails).
 
 Product spreadsheets are imported with PHPExcel. Order and hamper reports
 have PDF and Excel output paths; PDF support is bundled with FPDF. The file
@@ -127,7 +133,7 @@ for image operations.
 
 ## Authentication and authorization
 
-[AppController](app/app_controller.php) configures CakePHP Auth with an
+[AppController](app/Controller/AppController.php) configures CakePHP Auth with an
 active-user scope and controller authorization. It allows non-admin actions
 by default; individual controllers explicitly deny or allow actions as needed.
 Admin access is restricted by role: the shared authorization method rejects
@@ -142,40 +148,42 @@ the implemented controls, not a security assessment.
 
 ## Configuration, storage and installation
 
-- [bootstrap.php](app/config/bootstrap.php) sets the timezone to
+- [bootstrap.php](app/Config/bootstrap.php) sets the timezone to
   `Europe/Rome`, loads application configuration and shared date functions.
-- [AppController](app/app_controller.php) loads database-backed configuration
-  through [Configurator](app/models/configurator.php), caching it with
+- [AppController](app/Controller/AppController.php) loads database-backed configuration
+  through [Configurator](app/Model/Configurator.php), caching it with
   CakePHP's file cache. Email uses configured SMTP options when present,
   otherwise PHP mail.
-- Database connection settings live in `app/config/database.php`; do not
-  include deployed credentials in documentation or source changes.
-- When `app/config/installed.txt` is absent, the installer writes configuration,
+- Database connection settings live in `app/Config/database.php` and use the
+  CakePHP 2 `Database/Mysql` datasource, which requires PDO MySQL. Keep
+  deployed credentials out of documentation and source changes.
+- When `app/Config/installed.txt` is absent, the installer writes configuration,
   runs the base SQL file and dated update scripts, creates an administrator,
   and writes the marker. It also attempts to set permissions on configuration,
-  temporary and upload directories. See [Installer](app/models/installer.php)
-  and [InstallerController](app/controllers/installer_controller.php).
+  temporary and upload directories. See [Installer](app/Model/Installer.php)
+  and [InstallerController](app/Controller/InstallerController.php).
 - Runtime cache data is stored under `app/tmp`; uploads and generated files
   use local filesystem paths under the application webroot. The RSS model
   configures a file cache and retrieves remote feeds.
 
 ## Testing and maintenance considerations
 
-Application tests and fixtures use the CakePHP 1.3 test suite and SimpleTest,
-not the PHPUnit convention of newer CakePHP releases. The framework includes
-a [web test entry point](app/webroot/test.php) and a console test suite; they
-require a compatible runtime, SimpleTest and suitable test database
-configuration. Several application tests are generated stubs or refer to
-older fixtures, so their presence alone does not establish working coverage.
+CakePHP 2 uses PHPUnit rather than SimpleTest. The
+[web test entry point](app/webroot/test.php) and `app/Console/cake testsuite`
+require a compatible PHPUnit installation and, for database-backed tests, a
+separate test datasource. Many migrated application tests are generated stubs
+or refer to older fixtures, so their presence does not establish working coverage.
 
-This repository includes legacy framework, JavaScript and PHP libraries. In
-particular, the installer calls the removed PHP `mysql_*` API; compatibility
-with a modern PHP runtime should be verified before deployment or upgrades.
+The migration has been exercised with PHP 5.6 and PDO MySQL, not modern PHP.
+The bundled framework and vendor libraries are obsolete; do not assume PHP 7
+or 8 compatibility. Some legacy SQL uses zero dates and may need compatible
+database SQL modes. PDF export uses `money_format()`, which is unavailable on
+Windows PHP; PDF export was not fully verified there.
 Installation and schema scripts should be reviewed and tested on a disposable
 database before use. The checked-in core configuration enables debug output,
 so deployment configuration and exposure of development endpoints require
 review.
 
-This document describes the code and configuration in the repository; it does
-not assert that the application has been deployed or tested in a particular
-environment.
+The migration has received targeted checks, not a complete regression test.
+Email template rendering was checked using a debug transport, not real delivery.
+Review the remaining features and deployment environment before production use.

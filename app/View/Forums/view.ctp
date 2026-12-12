@@ -1,0 +1,96 @@
+<div class="forums view">
+	<h2><?php echo $forum['Forum']['name']; ?></h2>
+	<div class="description">
+		<?php echo $forum['Forum']['text']; ?>
+	</div>
+
+	<?php if (!empty($comments)): ?>
+	
+	<table cellpadding="0" cellspacing="0" class="threads">
+        <tr>
+            <th></th>
+            <th><?php echo $this->Paginator->sort(__('Oggetto'), 'title');?></th>
+            <th><?php echo $this->Paginator->sort(__('Aperta da'), 'user_id');?></th>
+            <th><?php echo $this->Paginator->sort(__('Risposte'), '');?></th>
+            <th><?php echo $this->Paginator->sort(__('Ultimo commento'), 'created');?></th>
+        </tr>
+        <?php
+        $i = 0;
+        
+        foreach ($comments as $comment):
+            $class = null;
+            if ($i++ % 2 == 0) {
+                $class = ' class="altrow"';
+            }
+            $children = 0;
+            $lastUpdatesView = '';
+            if (isset($commentsChildren[$comment['Comment']['id']])) 
+            {
+                $children =  $commentsChildren[$comment['Comment']['id']] ;
+                $lastUpdatesView =  $this->Time->relativeTime($lastUpdates[$comment['Comment']['id']]);
+            } 
+            
+    
+    ?>
+        <tr<?php echo $class;?>>
+            <td>
+                <?php echo $this->Html->image('oxygen/16x16/actions/'.$comment['Comment']['status'].'.png'); // $thread[$model]['status'];?>
+            </td>
+            <td class='discussion_title'><?php echo $this->Html->link($comment['Comment']['title'], array('action' => 'view_topic', $comment['Comment']['id']), array('class' => 'read')); ?></td>
+            <td class='discussion_author'><?php echo $this->Html->div('comment-author', $comment['User']['fullname']);?> </td>
+            <td class='discussion_answers'><?php echo $children;?> </td>
+            <td><?php if(isset($comment['LastComment']['created'] ))
+            {
+                $lastUpdatesView =  $this->Time->relativeTime($comment['LastComment']['created']);
+                echo $lastUpdatesView."<br>da<strong> ".$comment['LastUser']['fullname']."</strong>";
+            }
+                ?> </td>
+            
+        </tr>
+<?php endforeach; 
+endif;
+?>
+    </table>
+		<div class="paging">
+		<?php echo $this->Paginator->prev('<< ' . __('precedente'), array(), null, array('class' => 'disabled')); ?>
+	 | 	<?php echo $this->Paginator->numbers(); ?>
+		|
+		<?php echo $this->Paginator->next(__('prossima') . ' >>', array(), null, array('class' => 'disabled')); ?>
+	</div>
+	<br/>
+
+	<?php
+		if ($this->Session->read('Auth.User.id')) {
+			//form di inserimento commenti
+			echo $this->UserComment->add('Forum', $forum['Forum']['id'], null, 'Inizia una nuova discussione', true);
+		}
+	?>
+	</div>
+	<div class="actions">
+		<h3><?php echo __('Actions'); ?></h3>
+		<ul>
+			<li><?php echo $this->Html->link(__('Torna all\'elenco dei forum'), array('action' => 'index')); ?> </li>
+		</ul>
+
+		<br/>
+		<h2>Ultimi aggiornamenti</h2>
+	<?php
+	$i=0;
+	foreach ($lastMessages as $comment) {
+		$class = null;
+		if ($i++ % 2 == 0) {
+			$class = ' alt';
+		}
+
+		if(isset($comment['User'])) {
+			$author = $this->Html->div('comment-author', $comment['User']['fullname']);
+		} else {
+			$author = '';
+		}
+		$date = $this->Html->div('comment-date', $this->Time->relativeTime($comment['Comment']['created']));
+		$content = $this->Html->div('comment-text', $this->Text->truncate(strip_tags($comment['Comment']['text'])));
+		$more = $this->Html->link(__('Leggi'), '/' . $comment['Comment']['url'], array('class' => 'more'));
+		echo $this->Html->div('comment'.$class, $author.$date.$content.$more);
+	}
+	?>
+</div>
