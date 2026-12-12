@@ -5,8 +5,8 @@ class DATABASE_CONFIG {
 		'driver' => 'mysql',
 		'persistent' => false,
 		'host' => 'localhost',
-		'login' => 'root',
-		'password' => 'orwell84',
+		'login' => 'digigas',
+		'password' => 'password',
 		'database' => 'digigas',
 		'prefix' => '',
 	);
