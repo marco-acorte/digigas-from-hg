@@ -17,12 +17,20 @@
 			<th>N° di ordini</th>
 		</tr>
 	<?php
+	$granTotalPrice = 0;
+	$granTotalOrders = 0;
 	foreach($totalBySellerThisYear as $seller) {
 		$return = $this->Html->tag('td', $seller['Seller']['name']);
 		$return .= $this->Html->tag('td', $this->Number->currency($seller['0']['total'], 'EUR'));
+		$granTotalPrice += $seller['0']['total'];
+		$granTotalOrders += $seller['0']['orders'];
 		$return .= $this->Html->tag('td', $seller['0']['orders']);
 		echo $this->Html->tag('tr', $return);
 	}
+	$return = $this->Html->tag('td', __('Totale', true));
+	$return .= $this->Html->tag('td', $this->Number->currency($granTotalPrice, 'EUR'));
+	$return .= $this->Html->tag('td', $granTotalOrders);
+	echo $this->Html->tag('tr', $return);
 	?>
 	</table>
 
@@ -35,12 +43,20 @@
 			<th>N° di ordini</th>
 		</tr>
 	<?php
+	$granTotalPrice = 0;
+	$granTotalOrders = 0;
 	foreach($totalBySellerLastYear as $seller) {
 		$return = $this->Html->tag('td', $seller['Seller']['name']);
 		$return .= $this->Html->tag('td', $this->Number->currency($seller['0']['total'], 'EUR') );
+		$granTotalPrice += $seller['0']['total'];
+		$granTotalOrders += $seller['0']['orders'];
 		$return .= $this->Html->tag('td', $seller['0']['orders']);
 		echo $this->Html->tag('tr', $return);
 	}
+	$return = $this->Html->tag('td', __('Totale', true));
+	$return .= $this->Html->tag('td', $this->Number->currency($granTotalPrice, 'EUR'));
+	$return .= $this->Html->tag('td', $granTotalOrders);
+	echo $this->Html->tag('tr', $return);
 	?>
 	</table>
 	<?php endif; ?>
@@ -59,8 +75,8 @@
 		<?php 
 			endforeach;
 		else:
-			echo $this->Html->div('item-name', '&nbsp;');
-			echo $this->Html->div('item-value', __('Nessun acquisto', true));
+			// echo $this->Html->div('item-name', '&nbsp;');
+			// echo $this->Html->div('item-value', __('Nessun acquisto', true));
 		endif;
 		?>
 	</div>
