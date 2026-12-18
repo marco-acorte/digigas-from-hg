@@ -24,7 +24,7 @@ app/webroot/documents
 app/webroot/img/imagecache
 app/config/database.php
 app/config/installed.txt
-# app/config/config.php
+app/config/config.php
 
 # CakePHP 3
 
