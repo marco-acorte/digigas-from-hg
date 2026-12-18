@@ -1,0 +1,18 @@
+{
+    "name": "marco-acorte/digigas-from-hg",
+    "description": "DigiGAS legacy CakePHP application development dependencies",
+    "type": "project",
+    "license": "MIT",
+    "require-dev": {
+        "phpunit/phpunit": "8.5.52"
+    },
+    "scripts": {
+        "test": "@php tools/run-tests.php"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true
+    }
+}

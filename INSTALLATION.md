@@ -2,7 +2,7 @@
 
 These instructions are for a **new, empty installation**, not an upgrade of
 an existing DigiGAS database. The application bundles CakePHP 2.0.6 and
-other legacy libraries; no Composer or frontend build is required.
+other legacy libraries; Composer is only needed for development tests.
 
 **Use an isolated development or test environment.** PHP 5.6 and CakePHP
 2.0 are obsolete and unsupported. The migration has only received targeted
@@ -111,3 +111,32 @@ test database; a partial attempt may already have changed files and tables.
 
 For architecture and known migration limitations, see
 [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## 7. Run the tests
+
+The development dependencies include patched PHPUnit 8.5.52. The bundled
+CakePHP 2.0.6 test runner is not compatible with this PHPUnit version or its
+required PHP runtime: CakePHP 2.0.6 cannot run on PHP 7.2 and later, while
+patched PHPUnit requires PHP 7.2 or later. Do not downgrade PHPUnit or bypass
+Composer's security checks to run the legacy suite.
+
+1. Install Composer dependencies from the repository root:
+
+   ```sh
+   composer install
+   ```
+
+   PHPUnit is installed as a development-only dependency in `vendor/`.
+   Composer resolves dependencies against PHP 7.4.33 as configured in
+   `composer.json`.
+2. Verify the installed test runner and dependencies:
+
+   ```sh
+   vendor/bin/phpunit --version
+   composer audit
+   ```
+
+The existing CakePHP 2 test suite must be migrated to a supported framework
+and test-runner combination before it can be executed. Its fixtures also
+require a dedicated, disposable test database; never point tests at a
+production or shared database.

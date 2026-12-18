@@ -52,6 +52,16 @@
 //imposto timezone italia
 date_default_timezone_set('Europe/Rome');
 
+$composerAutoload = ROOT . DS . 'vendor' . DS . 'autoload.php';
+if (file_exists($composerAutoload)) {
+	require_once $composerAutoload;
+
+	$phpunitPath = ROOT . DS . 'vendor' . DS . 'phpunit' . DS . 'phpunit';
+	if (is_dir($phpunitPath)) {
+		set_include_path($phpunitPath . PATH_SEPARATOR . get_include_path());
+	}
+}
+
 Configure::load('config');
 
 include_once('date_functions.php');
