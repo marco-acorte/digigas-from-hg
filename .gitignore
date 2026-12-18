@@ -24,6 +24,7 @@ app/tmp/cache/rss/*
 app/webroot/img/imagecache
 app/config/database.php
 app/config/installed.txt
+app/config/config.php
 
 # CakePHP 3
 
