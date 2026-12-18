@@ -20,9 +20,10 @@ app/tmp/cache/rss/*
 !/app/tmp/cache/rss/.gitignore
 
 
-app/webroot/documents
+# app/webroot/documents
 app/webroot/img/imagecache
 app/config/database.php
+app/config/installed.txt
 
 # CakePHP 3
 
