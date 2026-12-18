@@ -5,7 +5,7 @@ This document outlines the planned development and improvements for the `digigas
 ## Planned Features and Improvements
 
 - Update the underlying framework and dependencies to the latest stable versions.
-  - [ ] Upgrade from CakePHP ver. 1.3.21 to 2.x following the [official migration guide and best practices](https://book.cakephp.org/2.x/appendices/2-0-migration-guide.html).
+  - [x] Upgrade from CakePHP ver. 1.3.21 to 2.x following the [official migration guide and best practices](https://book.cakephp.org/2.x/appendices/2-0-migration-guide.html).
   - [ ] Upgrade from Cake PHP ver. 2.x to 3.x following the [official migration guide and best practices](https://book.cakephp.org/3.x/appendices/3-x-migration-guide.html).
   - [ ] Upgrade from CakePHP ver. 3.x to 4.x following the [official migration guide and best practices](https://book.cakephp.org/4.x/appendices/migration-guides.html).
   - [ ] Upgrade from CakePHP ver. 4.x to 5.x following the [official migration guide and best practices](https://book.cakephp.org/5.x/appendices/migration-guides.html).
